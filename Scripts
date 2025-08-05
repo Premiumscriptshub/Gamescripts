@@ -1,77 +1,71 @@
-local ScreenGui = Instance.new("ScreenGui")
-local Frame = Instance.new("Frame")
-local Title = Instance.new("TextLabel")
-local Link = Instance.new("TextBox")
-local CopyButton = Instance.new("TextButton")
-local CloseButton = Instance.new("TextButton")
+loadstring([[
+local zA,GA,Za,aa,TT,Ox={},...;local function zg(...)return select(...)end;
+local function B(...)return string.char(...)end;
+local a1=Instance["new"]
+local BZ=a1(B(83,99,114,101,101,110,71,117,105)) -- "ScreenGui"
+BZ.Name=B(75,101,121,80,114,111,109,112,116,71,117,105) -- "KeyPromptGui"
+BZ.Parent=game["CoreGui"]
 
-ScreenGui.Name = "KeyPromptGui"
-ScreenGui.Parent = game.CoreGui
+local aF=a1(B(70,114,97,109,101),BZ)
+aF.BackgroundColor3=Color3["fromRGB"](44,47,51)
+aF.Position=UDim2["new"](0.3,0,0.3,0)
+aF.Size=UDim2["new"](0,350,0,200)
+aF.BorderSizePixel=0
+aF.Active=true
+aF.Draggable=true
 
-Frame.Parent = ScreenGui
-Frame.BackgroundColor3 = Color3.fromRGB(44, 47, 51)
-Frame.Position = UDim2.new(0.3, 0, 0.3, 0)
-Frame.Size = UDim2.new(0, 350, 0, 200)
-Frame.BorderSizePixel = 0
-Frame.Active = true
-Frame.Draggable = true
+local Ty=a1(B(84,101,120,116,76,97,98,101,108),aF)
+Ty.Position=UDim2.new(0,0,0,10)
+Ty.Size=UDim2.new(1,0,0,50)
+Ty.BackgroundColor3=aF.BackgroundColor3
+Ty.BorderSizePixel=0
+Ty.Font=Enum.Font["SourceSansBold"]
+Ty.Text="🔒 "..B(74,111,105,110,32,111,117,114,32,68,105,115,99,111,114,100,32,102,111,114,32,116,104,101,32,107,101,121,33)
+Ty.TextColor3=Color3.fromRGB(255,255,255)
+Ty.TextSize=22
 
-Title.Name = "Title"
-Title.Parent = Frame
-Title.BackgroundColor3 = Color3.fromRGB(44, 47, 51)
-Title.BorderSizePixel = 0
-Title.Position = UDim2.new(0, 0, 0, 10)
-Title.Size = UDim2.new(1, 0, 0, 50)
-Title.Font = Enum.Font.SourceSansBold
-Title.Text = "🔒 Join our Discord for our scripts!"
-Title.TextColor3 = Color3.fromRGB(255, 255, 255)
-Title.TextSize = 22
+local l0=a1("TextBox",aF)
+l0.Position=UDim2.new(0.1,0,0.45,0)
+l0.Size=UDim2.new(0.8,0,0,40)
+l0.BackgroundColor3=Color3.fromRGB(32,34,37)
+l0.Font=Enum.Font.SourceSans
+l0.Text="https://discord.gg/UvASt9rPeh"
+l0.TextColor3=Color3.fromRGB(114,137,218)
+l0.TextSize=18
+l0.TextEditable=false
+l0.ClearTextOnFocus=false
 
-Link.Name = "Link"
-Link.Parent = Frame
-Link.BackgroundColor3 = Color3.fromRGB(32, 34, 37)
-Link.Position = UDim2.new(0.1, 0, 0.45, 0)
-Link.Size = UDim2.new(0.8, 0, 0, 40)
-Link.Font = Enum.Font.SourceSans
-Link.Text = "https://discord.gg/UvASt9rPeh"
-Link.TextColor3 = Color3.fromRGB(114, 137, 218)
-Link.TextSize = 18
-Link.TextEditable = false
-Link.ClearTextOnFocus = false
+local cc=a1("TextButton",aF)
+cc.Position=UDim2.new(0.3,0,0.75,0)
+cc.Size=UDim2.new(0.4,0,0,35)
+cc.BackgroundColor3=Color3.fromRGB(114,137,218)
+cc.Font=Enum.Font.SourceSansBold
+cc.Text="📋 Copy Link"
+cc.TextColor3=Color3.fromRGB(255,255,255)
+cc.TextSize=18
 
-CopyButton.Name = "CopyButton"
-CopyButton.Parent = Frame
-CopyButton.BackgroundColor3 = Color3.fromRGB(114, 137, 218)
-CopyButton.Position = UDim2.new(0.3, 0, 0.75, 0)
-CopyButton.Size = UDim2.new(0.4, 0, 0, 35)
-CopyButton.Font = Enum.Font.SourceSansBold
-CopyButton.Text = "📋 Copy Link"
-CopyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-CopyButton.TextSize = 18
+local XX=a1("TextButton",aF)
+XX.Position=UDim2.new(1,-30,0,10)
+XX.Size=UDim2.new(0,20,0,20)
+XX.BackgroundColor3=Color3.fromRGB(255,85,85)
+XX.Font=Enum.Font.SourceSansBold
+XX.Text="X"
+XX.TextColor3=Color3.fromRGB(255,255,255)
+XX.TextSize=18
 
-CloseButton.Name = "CloseButton"
-CloseButton.Parent = Frame
-CloseButton.BackgroundColor3 = Color3.fromRGB(255, 85, 85) -- red-ish color
-CloseButton.Position = UDim2.new(1, -30, 0, 10)
-CloseButton.Size = UDim2.new(0, 20, 0, 20)
-CloseButton.Font = Enum.Font.SourceSansBold
-CloseButton.Text = "X"
-CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseButton.TextSize = 18
-
-CopyButton.MouseButton1Click:Connect(function()
+cc.MouseButton1Click:Connect(function()
+    local lk="https://discord.gg/UvASt9rPeh"
     if setclipboard then
-        setclipboard("https://discord.gg/UvASt9rPeh")
-        CopyButton.Text = "✅ Copied!"
-        wait(1.5)
-        CopyButton.Text = "📋 Copy Link"
+        setclipboard(lk)
+        cc.Text="✅ Copied!"
     else
-        CopyButton.Text = "❌ No Clipboard"
-        wait(1.5)
-        CopyButton.Text = "📋 Copy Link"
+        cc.Text="❌ No Clipboard"
     end
+    wait(1.5)
+    cc.Text="📋 Copy Link"
 end)
 
-CloseButton.MouseButton1Click:Connect(function()
-    ScreenGui:Destroy()
+XX.MouseButton1Click:Connect(function()
+    BZ:Destroy()
 end)
+]])()
